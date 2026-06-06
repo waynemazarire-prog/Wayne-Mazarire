@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wayne Mazarire — Natural Resources & Private Equity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --rust: #8b3a2a;
+    --slate: #2a3240;
+    --muted: #6b6357;
+    --rule: rgba(201,168,76,0.3);
+    --mono: 'DM Mono', monospace;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── GRAIN OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(245,240,232,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav-logo {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 6rem 5rem;
+    position: relative; z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--sans);
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-name em {
+    display: block;
+    font-style: italic;
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 3.5vw, 4rem);
+    font-weight: 300;
+    color: var(--muted);
+  }
+
+  .hero-tagline {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-contacts {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .contact-chip {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.25s;
+    background: rgba(201,168,76,0.04);
+  }
+  .contact-chip:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--gold-dim);
+  }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--slate);
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a2030 0%, #0d1520 60%, #1e1208 100%);
+  }
+
+  .hero-gold-lines {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 60px,
+        rgba(201,168,76,0.04) 60px,
+        rgba(201,168,76,0.04) 61px
+      );
+  }
+
+  .hero-metrics {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem;
+    z-index: 2;
+  }
+
+  .metric-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    margin-bottom: 0.3rem;
+  }
+
+  .metric-value {
+    font-family: var(--sans);
+    font-size: clamp(2.5rem, 3.5vw, 4.2rem);
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+
+  .metric-sub {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-style: italic;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 2.5rem;
+  }
+
+  .metric-divider {
+    width: 40px; height: 1px;
+    background: rgba(201,168,76,0.3);
+    margin: 1.2rem 0;
+  }
+
+  /* ─── SCROLL CUE ─── */
+  .scroll-cue {
+    position: absolute; bottom: 2.5rem; left: 5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    font-family: var(--mono); font-size: 0.62rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); z-index: 2;
+    opacity: 0; animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--gold);
+    position: relative; overflow: hidden;
+  }
+  .scroll-line::after {
+    content: ''; position: absolute;
+    top: 0; left: -100%; width: 100%; height: 100%;
+    background: var(--paper);
+    animation: scanline 2s 1.5s infinite;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { position: relative; z-index: 1; }
+
+  .section-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 7rem 4rem;
+  }
+
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+  }
+
+  .section-title {
+    font-family: var(--sans);
+    font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .section-rule {
+    flex: 1; height: 1px;
+    background: var(--rule);
+    margin-left: 1rem;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--paper); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+    line-height: 1.8;
+  }
+
+  .about-text p strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .about-text blockquote {
+    font-size: 1.55rem;
+    font-style: italic;
+    color: var(--ink);
+    border-left: 3px solid var(--gold);
+    padding-left: 1.5rem;
+    margin: 2.5rem 0;
+    line-height: 1.6;
+  }
+
+  .skills-stack {
+    display: flex; flex-direction: column; gap: 1.2rem;
+  }
+
+  .skill-row {
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .skill-name {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    width: 120px; flex-shrink: 0;
+    text-transform: uppercase;
+  }
+
+  .skill-bar {
+    flex: 1; height: 2px;
+    background: rgba(201,168,76,0.12);
+    position: relative; overflow: hidden;
+  }
+
+  .skill-fill {
+    position: absolute; top: 0; left: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0); transform-origin: left;
+    animation: fillBar 1.2s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+
+  .skill-pct {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--gold);
+    width: 36px; text-align: right;
+  }
+
+  /* ─── FEATURED PROJECT ─── */
+  #project { background: var(--slate); color: var(--paper); }
+
+  .project-kicker {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-family: var(--sans);
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    font-weight: 700;
+    color: var(--paper);
+    max-width: 700px;
+    line-height: 1.15;
+    margin-bottom: 2rem;
+  }
+
+  .project-description {
+    font-size: 1.05rem;
+    color: rgba(245,240,232,0.65);
+    max-width: 620px;
+    line-height: 1.8;
+    margin-bottom: 3.5rem;
+  }
+
+  /* KPI cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.15);
+    margin-bottom: 4rem;
+  }
+
+  .kpi-card {
+    background: rgba(26,32,48,0.8);
+    padding: 2rem 1.5rem;
+    transition: background 0.3s;
+  }
+  .kpi-card:hover { background: rgba(201,168,76,0.08); }
+
+  .kpi-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    margin-bottom: 0.6rem;
+  }
+
+  .kpi-val {
+    font-family: var(--sans);
+    font-size: clamp(1.6rem, 2.2vw, 2.5rem);
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .kpi-note {
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: rgba(245,240,232,0.4);
+  }
+
+  /* ─── SENSITIVITY CHART ─── */
+  .chart-container {
+    background: rgba(13,21,32,0.7);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .chart-title {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  #sensitivityChart { width: 100%; height: 320px; }
+
+  .chart-legend {
+    display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: var(--mono); font-size: 0.6rem;
+    color: rgba(245,240,232,0.5);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .legend-dot {
+    width: 8px; height: 2px; border-radius: 1px;
+  }
+
+  /* ─── LOAN TABLE ─── */
+  .loan-section-title {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .debt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  .debt-table th {
+    text-align: left;
+    padding: 0.7rem 1rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.7);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .debt-table td {
+    padding: 0.65rem 1rem;
+    color: rgba(245,240,232,0.7);
+    border-bottom: 1px solid rgba(201,168,76,0.06);
+    transition: background 0.2s;
+  }
+  .debt-table tr:hover td { background: rgba(201,168,76,0.05); }
+  .debt-table td:first-child { color: var(--gold); font-weight: 500; }
+
+  /* ─── EXPERIENCE ─── */
+  #experience { background: var(--paper); }
+
+  .exp-timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .exp-timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0.5rem; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .exp-item {
+    position: relative;
+    margin-bottom: 3.5rem;
+    padding-left: 2rem;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute; left: -2.5rem; top: 0.5rem;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--gold);
+  }
+
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .exp-role {
+    font-family: var(--sans);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+
+  .exp-company {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.95rem;
+    color: var(--muted);
+    display: flex; gap: 0.6rem;
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 0.02em;
+  }
+
+  /* ─── METHODOLOGY ─── */
+  #methodology { background: #f0ebe0; }
+
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--rule);
+  }
+
+  .method-card {
+    background: var(--paper);
+    padding: 2.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .method-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(13,13,13,0.08);
+  }
+
+  .method-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .method-name {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .method-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+  }
+
+  .contact-headline {
+    font-family: var(--sans);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    color: var(--paper);
+    margin-bottom: 1rem;
+  }
+
+  .contact-headline span { color: var(--gold); }
+
+  .contact-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 3rem;
+    max-width: 540px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  .contact-links {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem;
+  }
+
+  .cta-btn {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 1rem 2.4rem;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .cta-btn.primary {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .cta-btn.primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+  }
+
+  .cta-btn.ghost {
+    border: 1px solid rgba(201,168,76,0.3);
+    color: rgba(245,240,232,0.7);
+  }
+  .cta-btn.ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .footer-note {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: rgba(245,240,232,0.2);
+    margin-top: 5rem;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scanline {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  @keyframes fillBar {
+    to { transform: scaleX(1); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+                transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 55vh; }
+    .hero-left { padding: 7rem 2rem 4rem; }
+    .hero-metrics { padding: 3rem 2rem; }
+    .section-inner { padding: 5rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .kpi-grid { grid-template-columns: repeat(2,1fr); }
+    .method-grid { grid-template-columns: 1fr; }
+    .scroll-cue { left: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Wayne <span>Mazarire</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Profile</a></li>
+    <li><a href="#project">Case Study</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#methodology">Methodology</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Natural Resources · Private Equity · Economic Valuation</p>
+    <h1 class="hero-name">
+      Wayne<br>
+      Mazarire
+      <em>Mining Engineer</em>
+    </h1>
+    <p class="hero-tagline">
+      Bridging technical resource intelligence with capital deployment strategy — from ore body to IRR.
+    </p>
+    <div class="hero-contacts">
+      <a class="contact-chip" href="mailto:wmhp9@mst.edu">wmhp9@mst.edu</a>
+      <a class="contact-chip" href="tel:5734663699">(573) 466-3699</a>
+      <a class="contact-chip" href="https://linkedin.com/in/wayne-mazarire-84009b22a" target="_blank">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-gold-lines"></div>
+    <div class="hero-metrics">
+      <p class="metric-label">Featured Project — Base Case NPV</p>
+      <p class="metric-value">$4.71B</p>
+      <p class="metric-sub">Southern Hemisphere Epithermal Gold Project</p>
+
+      <div class="metric-divider"></div>
+
+      <p class="metric-label">Internal Rate of Return</p>
+      <p class="metric-value">693.4%</p>
+      <p class="metric-sub">vs. 15% risk-adjusted discount rate</p>
+
+      <div class="metric-divider"></div>
+
+      <p class="metric-label">Equity Payback Period</p>
+      <p class="metric-value">0.16 yrs</p>
+      <p class="metric-sub">Discounted PBP: 0.256 years</p>
+
+      <div class="metric-divider"></div>
+
+      <p class="metric-label">Equity Raise</p>
+      <p class="metric-value">$550M</p>
+      <p class="metric-sub">Alongside $150M debt facility</p>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    scroll to explore
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Professional Profile</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <blockquote class="reveal">
+          "An operator who speaks the language of capital."
+        </blockquote>
+        <p class="reveal">
+          I am a <strong>Mining Engineer and M.S. candidate</strong> at Missouri S&T (Emphasis: Minerals & Energy Economics) with over three years of hands-on experience evaluating, planning, and executing natural resource projects across sub-Saharan Africa.
+        </p>
+        <p class="reveal">
+          My career spans <strong>economic due diligence, investment decision support, CAPEX/OPEX benchmarking, and project tendering</strong> — competencies that translate directly to private equity deal origination, portfolio monitoring, and asset underwriting in the natural resources sector.
+        </p>
+        <p class="reveal">
+          I have led cost-benefit analyses for open-pit gold and limestone operations, managed competitive bid processes analogous to vendor due diligence, and delivered project economics to non-technical stakeholders. My academic grounding in <strong>Minerals & Energy Economics</strong> provides rigorous financial modeling fluency to complement deep operational insight.
+        </p>
+      </div>
+
+      <div>
+        <div class="skills-stack reveal">
+          <div class="skill-row">
+            <span class="skill-name">NPV / IRR</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:92%;animation-delay:0.1s"></div></div>
+            <span class="skill-pct">92%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Due Diligence</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:88%;animation-delay:0.2s"></div></div>
+            <span class="skill-pct">88%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">CAPEX Modeling</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:90%;animation-delay:0.3s"></div></div>
+            <span class="skill-pct">90%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Sensitivity Analysis</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:95%;animation-delay:0.4s"></div></div>
+            <span class="skill-pct">95%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Python</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:75%;animation-delay:0.5s"></div></div>
+            <span class="skill-pct">75%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Surpac / 3DMine</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:85%;animation-delay:0.6s"></div></div>
+            <span class="skill-pct">85%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Risk Assessment</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:87%;animation-delay:0.7s"></div></div>
+            <span class="skill-pct">87%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Excel Modeling</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:93%;animation-delay:0.8s"></div></div>
+            <span class="skill-pct">93%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECT -->
+<section id="project">
+  <div class="section-inner">
+    <p class="project-kicker reveal">Featured Case Study — Authored Economic Evaluation</p>
+    <h2 class="project-title reveal">Southern Hemisphere Epithermal Gold Project<br>— Mineral Development LLC</h2>
+    <p class="project-description reveal">
+      A full economic valuation and investor-grade due diligence report prepared for both equity holders and creditors, covering NPV, IRR, sensitivity analysis, capital recovery, debt structuring, and political risk — $700M total financing package.
+    </p>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid reveal">
+      <div class="kpi-card">
+        <p class="kpi-label">Project NPV</p>
+        <p class="kpi-val">$4.71B</p>
+        <p class="kpi-note">At 15% adj. discount rate</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">IRR</p>
+        <p class="kpi-val">693.4%</p>
+        <p class="kpi-note">Exceptional vs. hurdle rate</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Equity Ask</p>
+        <p class="kpi-val">$550M</p>
+        <p class="kpi-note">70% equity / 30% debt structure</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Gold Price Base</p>
+        <p class="kpi-val">$4,500</p>
+        <p class="kpi-note">Per oz, 1.25% p.a. escalation</p>
+      </div>
+    </div>
+
+    <!-- SENSITIVITY CHART -->
+    <div class="chart-container reveal">
+      <p class="chart-title">Sensitivity Analysis — NPV vs. Variable Change (−20% to +20%)</p>
+      <canvas id="sensitivityChart"></canvas>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#c9a84c"></div>Gold Price</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#8b3a2a"></div>OPEX</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#4a7c9e"></div>Inflation</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#6b7f5a"></div>Fed Tax</div>
+      </div>
+    </div>
+
+    <!-- DEBT TABLE -->
+    <p class="loan-section-title reveal">Debt Facility — 10-Year Repayment Schedule ($150M)</p>
+    <div style="overflow-x:auto" class="reveal">
+      <table class="debt-table">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Outstanding Balance</th>
+            <th>Principal Payment</th>
+            <th>Interest Charge</th>
+            <th>Total Debt Service</th>
+          </tr>
+        </thead>
+        <tbody id="debtTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="exp-timeline">
+      <div class="exp-item reveal">
+        <p class="exp-date">Feb 2023 – Aug 2025</p>
+        <p class="exp-role">Projects & Planning Engineer</p>
+        <p class="exp-company">Ram Mining Solutions — Harare, Zimbabwe</p>
+        <ul class="exp-bullets">
+          <li>Conducted NPV/IRR/payback economic evaluations of mining projects to support equity and debt investment decisions.</li>
+          <li>Led project sourcing and competitive tendering — analogous to deal origination and vendor due diligence in PE.</li>
+          <li>Performed CAPEX/OPEX benchmarking across active operations, identifying cost reduction opportunities.</li>
+          <li>Specified capital equipment packages to optimize asset deployment and reduce initial capital exposure.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <p class="exp-date">Aug 2022 – Feb 2023</p>
+        <p class="exp-role">Drilling & Blasting Engineer</p>
+        <p class="exp-company">Auxin Zimbabwe Mining Services — Harare, Zimbabwe</p>
+        <ul class="exp-bullets">
+          <li>Designed drill-and-blast programs for limestone surface excavations; tracked fragmentation KPIs and cost-per-tonne.</li>
+          <li>Conducted post-blast investigations and iterated blasting parameters using quantitative analysis.</li>
+          <li>Managed multi-team contractor operations, building cross-functional project oversight skills.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <p class="exp-date">Feb 2020 – Dec 2021</p>
+        <p class="exp-role">Mining Engineering Intern</p>
+        <p class="exp-company">Bikita Minerals — Sino Mine, Zimbabwe</p>
+        <ul class="exp-bullets">
+          <li>Assisted in short-range mine planning and production scheduling, building resource utilization analysis foundations.</li>
+          <li>Applied 3DMine and Surpac for site data collection, interpretation, and engineering reporting.</li>
+          <li>Participated in ESG-relevant safety and environmental compliance programs.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <p class="exp-date">Expected May 2027</p>
+        <p class="exp-role">M.S. Mining & Minerals Engineering</p>
+        <p class="exp-company">Missouri University of Science & Technology — Emphasis: Minerals & Energy Economics</p>
+        <ul class="exp-bullets">
+          <li>Developing quantitative frameworks for resource project valuation, risk-adjusted discounting, and energy-minerals investment analysis.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section id="methodology">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Analytical Methodology</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="method-grid">
+      <div class="method-card reveal">
+        <span class="method-icon">◈</span>
+        <p class="method-name">Discounted Cash Flow Modeling</p>
+        <p class="method-desc">Full 25-year project life models built in Excel incorporating risk-adjusted discount rates, escalation curves, CCA/depletion schedules, and phased CAPEX deployment.</p>
+      </div>
+      <div class="method-card reveal">
+        <span class="method-icon">◉</span>
+        <p class="method-name">Sensitivity & Scenario Analysis</p>
+        <p class="method-desc">Multi-variable tornado analysis across gold price, OPEX, inflation, and tax — tested at ±20% to stress-test NPV resilience and identify primary risk drivers for investor reporting.</p>
+      </div>
+      <div class="method-card reveal">
+        <span class="method-icon">◐</span>
+        <p class="method-name">Debt & Capital Structure Design</p>
+        <p class="method-desc">Structured 70/30 equity-debt financing models, loan amortization schedules, interest coverage analysis, and DSCR assessment for creditor-grade investment memoranda.</p>
+      </div>
+      <div class="method-card reveal">
+        <span class="method-icon">◫</span>
+        <p class="method-name">Political & Country Risk Quantification</p>
+        <p class="method-desc">Embedded political risk premia into adjusted discount rates, with structured mitigation frameworks for regulatory, sovereign, and FX risks across frontier jurisdictions.</p>
+      </div>
+      <div class="method-card reveal">
+        <span class="method-icon">◬</span>
+        <p class="method-name">CAPEX / OPEX Benchmarking</p>
+        <p class="method-desc">Cross-project cost benchmarking using normalised unit cost metrics, supplier bid analysis, and equipment lifecycle costing to optimize capital allocation and identify margin improvement levers.</p>
+      </div>
+      <div class="method-card reveal">
+        <span class="method-icon">◭</span>
+        <p class="method-name">Investment Memorandum Preparation</p>
+        <p class="method-desc">Authored dual-audience due diligence reports for equity holders and creditors — distilling technical resource data into investment-grade financial narratives aligned with PE and project finance standards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <h2 class="contact-headline reveal">Let's talk <span>capital</span><br>and commodities.</h2>
+    <p class="contact-sub reveal">Available for PE analyst roles, resource investment advisory, and mining project economic evaluation engagements.</p>
+    <div class="contact-links reveal">
+      <a class="cta-btn primary" href="mailto:wmhp9@mst.edu">Send an Email</a>
+      <a class="cta-btn ghost" href="https://linkedin.com/in/wayne-mazarire-84009b22a" target="_blank">LinkedIn Profile</a>
+      <a class="cta-btn ghost" href="tel:5734663699">(573) 466-3699</a>
+    </div>
+    <p class="footer-note reveal">Wayne Mazarire — Missouri S&T M.S. Mining & Minerals Engineering — Harare, Zimbabwe · Rolla, Missouri</p>
+  </div>
+</section>
+
+<script>
+// ─── SENSITIVITY CHART ───────────────────────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('sensitivityChart');
+  const ctx = canvas.getContext('2d');
+
+  const variations = [-20,-15,-10,-5,0,5,10,15,20];
+  const data = {
+    Price:    [3.291,3.647,4.002,4.358,4.713,5.069,5.424,5.780,6.135],
+    Opex:     [5.115,5.014,4.914,4.814,4.713,4.613,4.513,4.412,4.312],
+    Inflation:[4.777,4.761,4.745,4.729,4.713,4.698,4.682,4.667,4.651],
+    FedTax:   [5.003,4.931,4.786,4.786,4.713,4.641,4.568,4.496,4.423]
+  };
+
+  const colors = {
+    Price: '#c9a84c', Opex: '#8b3a2a', Inflation: '#4a7c9e', FedTax: '#6b7f5a'
+  };
+
+  function draw() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = 320 * dpr;
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = '320px';
+    ctx.scale(dpr, dpr);
+
+    const W = rect.width, H = 320;
+    const pad = { top: 20, right: 30, bottom: 40, left: 72 };
+    const iW = W - pad.left - pad.right;
+    const iH = H - pad.top - pad.bottom;
+
+    ctx.clearRect(0,0,W,H);
+
+    const allVals = Object.values(data).flat();
+    const minV = Math.min(...allVals) * 0.97;
+    const maxV = Math.max(...allVals) * 1.02;
+
+    const xScale = i => pad.left + (i / (variations.length-1)) * iW;
+    const yScale = v => pad.top + iH - ((v - minV) / (maxV - minV)) * iH;
+
+    // Grid lines
+    ctx.strokeStyle = 'rgba(201,168,76,0.07)';
+    ctx.lineWidth = 1;
+    for (let i=0; i<=4; i++) {
+      const y = pad.top + (i/4) * iH;
+      ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left+iW, y);
+      ctx.stroke();
+    }
+    for (let i=0; i<variations.length; i++) {
+      const x = xScale(i);
+      ctx.beginPath(); ctx.moveTo(x, pad.top); ctx.lineTo(x, pad.top+iH);
+      ctx.stroke();
+    }
+
+    // Axes
+    ctx.strokeStyle = 'rgba(201,168,76,0.2)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, pad.top+iH); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad.left, pad.top+iH); ctx.lineTo(pad.left+iW, pad.top+iH); ctx.stroke();
+
+    // X labels
+    ctx.fillStyle = 'rgba(201,168,76,0.5)';
+    ctx.font = '500 10px DM Mono, monospace';
+    ctx.textAlign = 'center';
+    variations.forEach((v,i) => {
+      ctx.fillText((v > 0 ? '+' : '') + v + '%', xScale(i), pad.top+iH+16);
+    });
+
+    // Y labels
+    ctx.textAlign = 'right';
+    for (let i=0; i<=4; i++) {
+      const v = minV + (i/4)*(maxV-minV);
+      ctx.fillText('$' + v.toFixed(1) + 'B', pad.left-8, pad.top + iH - (i/4)*iH + 4);
+    }
+
+    // Lines
+    Object.entries(data).forEach(([key, vals]) => {
+      ctx.strokeStyle = colors[key];
+      ctx.lineWidth = 2;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      vals.forEach((v,i) => {
+        if (i === 0) ctx.moveTo(xScale(i), yScale(v));
+        else ctx.lineTo(xScale(i), yScale(v));
+      });
+      ctx.stroke();
+
+      // Dots
+      vals.forEach((v,i) => {
+        ctx.beginPath();
+        ctx.arc(xScale(i), yScale(v), 3, 0, Math.PI*2);
+        ctx.fillStyle = colors[key];
+        ctx.fill();
+      });
+    });
+  }
+
+  draw();
+  window.addEventListener('resize', draw);
+})();
+
+// ─── DEBT TABLE ─────────────────────────────────────────────────────────────
+(function() {
+  const tbody = document.getElementById('debtTableBody');
+  const schedule = [
+    [1,150000000,15000000,12750000],
+    [2,135000000,15000000,11475000],
+    [3,120000000,15000000,10200000],
+    [4,105000000,15000000,8925000],
+    [5,90000000,15000000,7650000],
+    [6,75000000,15000000,6375000],
+    [7,60000000,15000000,5100000],
+    [8,45000000,15000000,3825000],
+    [9,30000000,15000000,2550000],
+    [10,15000000,15000000,1275000],
+  ];
+  const fmt = n => '$' + (n/1e6).toFixed(2) + 'M';
+  schedule.forEach(([yr, bal, prin, int]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>Year ${yr}</td><td>${fmt(bal)}</td><td>${fmt(prin)}</td><td>${fmt(int)}</td><td>${fmt(prin+int)}</td>`;
+    tbody.appendChild(tr);
+  });
+})();
+
+// ─── SCROLL REVEAL ───────────────────────────────────────────────────────────
+(function() {
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
